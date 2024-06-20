@@ -1,14 +1,27 @@
-﻿namespace OpenXMLLayouter.Models.Elements
+﻿using System.Diagnostics;
+
+namespace OpenXMLLayouter.Models.Elements
 {
-    public struct Position
+    [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
+    public  struct Position
     {
+
+        public double X;
+        public double Y;
+        public Position()
+        {
+            
+        }
+
         public Position(double x, double y)
         {
             X = x;
             Y = y;
         }
 
-        public double X { get; }
-        public double Y { get;  }
+        private string GetDebuggerDisplay()
+        {
+            return $"{X},{Y}";
+        }
     }
 }
