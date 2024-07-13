@@ -1,9 +1,8 @@
 ﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
-using OpenXMLLayouter.Models.Elements;
 using OpenXMLLayouter.Utils;
-using Position = OpenXMLLayouter.Models.Elements.Position;
+using Position = OpenXMLLayouter.Models.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors
@@ -14,7 +13,9 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         public void Visit(Indentation indentation)
         {
             indentation.DumpConsole("indentation");
-            var leftIndent =   OpenXML_Utils.TwipToINCH(indentation.Left);
+            var leftIndent =  OpenXML_Utils.StringValueToDouble(indentation.Left);
+            leftIndent += OpenXML_Utils.StringValueToDouble(indentation.FirstLine); 
+            
             currentPosition = new Position(currentPosition.X + leftIndent, currentPosition.Y);
         }
         public void Visit(SpacingBetweenLines spacingBetweenLines)

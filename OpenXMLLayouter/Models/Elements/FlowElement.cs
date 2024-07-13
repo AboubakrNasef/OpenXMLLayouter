@@ -1,5 +1,4 @@
-﻿
-namespace OpenXMLLayouter.Models.Elements
+﻿namespace OpenXMLLayouter.Models.Elements
 {
     public abstract class FlowElement
     {

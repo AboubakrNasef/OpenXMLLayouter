@@ -26,6 +26,8 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         void Visit(PageMargin pageMargin);
         void Visit(Columns columns);
         void Visit(DocGrid docGrid);
+        void Visit(RunPropertiesDefault runPropertiesDefault);
+        void Visit(ParagraphPropertiesDefault paragraphPropertiesDefault);
 
         void Leave(OpenXmlElement openXmlElement);
         void Leave(Body body);
@@ -43,5 +45,7 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         void Leave(PageMargin pageMargin);
         void Leave(Columns columns);
         void Leave(DocGrid docGrid);
+        void Leave(RunPropertiesDefault runPropertiesDefault);
+        void Leave(ParagraphPropertiesDefault paragraphPropertiesDefault);
     }
 }

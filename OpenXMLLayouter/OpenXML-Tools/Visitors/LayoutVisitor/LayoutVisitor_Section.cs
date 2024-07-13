@@ -1,9 +1,9 @@
 ﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
-using OpenXMLLayouter.Models.Elements;
+using OpenXMLLayouter.Models;
 using OpenXMLLayouter.Utils;
-using Position = OpenXMLLayouter.Models.Elements.Position;
+using Position = OpenXMLLayouter.Models.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors

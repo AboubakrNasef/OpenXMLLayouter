@@ -2,7 +2,7 @@
 using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
 using OpenXMLLayouter.Models.Elements;
-using Position = OpenXMLLayouter.Models.Elements.Position;
+using Position = OpenXMLLayouter.Models.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors
@@ -11,14 +11,14 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
     {
         public void Visit(Text text)
         {
-         var   currentTextElement = new TextElement() { TopLeftPosition=currentPosition,Value=text.Text};
+            var currentTextElement = new TextElement() { TopLeftPosition = currentPosition, Value = text.Text };
             currentParagraphElement.Add(currentTextElement);
-       
-        
+
+
         }
         public void Leave(Text text)
         {
-           // currentPosition = new Position();
+            // currentPosition = new Position();
         }
     }
 }

@@ -1,16 +1,16 @@
 ﻿using System.Diagnostics;
 
-namespace OpenXMLLayouter.Models.Elements
+namespace OpenXMLLayouter.Models
 {
     [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-    public  struct Position
+    public struct Position
     {
 
         public double X;
         public double Y;
         public Position()
         {
-            
+
         }
 
         public Position(double x, double y)

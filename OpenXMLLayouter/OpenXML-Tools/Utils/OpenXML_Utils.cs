@@ -11,8 +11,8 @@ namespace OpenXMLLayouter.Utils
     public static class OpenXML_Utils
     {
         public static double TwipToINCH(double value)
-        {      
-              return value /  OpenXMLConstants.TWIPS_OF_INCH;
+        {
+            return value / OpenXMLConstants.TWIPS_OF_INCH;
         }
         public static double TwipToINCH(uint value)
         {
@@ -30,14 +30,14 @@ namespace OpenXMLLayouter.Utils
             var result = double.TryParse(stringValue, out var value);
             if (result)
             {
-                return value ;
+                return value;
             }
 
             return 0;
         }
         public static double GetPageMarginLeftAsInch(PageMargin pageMargin)
         {
-           
+
             if (pageMargin.Left.HasValue)
             {
                 return TwipToINCH(pageMargin.Left.Value);
@@ -49,7 +49,7 @@ namespace OpenXMLLayouter.Utils
             var result = 0.0;
             if (pageMargin.Top.HasValue)
             {
-                result+= TwipToINCH(pageMargin.Top.Value);
+                result += TwipToINCH(pageMargin.Top.Value);
             }
             if (pageMargin.Header.HasValue)
             {
@@ -59,7 +59,7 @@ namespace OpenXMLLayouter.Utils
         }
 
 
- 
+
 
     }
 }

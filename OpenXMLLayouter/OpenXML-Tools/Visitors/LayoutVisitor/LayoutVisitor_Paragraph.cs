@@ -1,8 +1,9 @@
 ﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
+using OpenXMLLayouter.Models;
 using OpenXMLLayouter.Models.Elements;
-using Position = OpenXMLLayouter.Models.Elements.Position;
+using Position = OpenXMLLayouter.Models.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors
@@ -15,7 +16,7 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         }
         public void Visit(ParagraphProperties paragraphProperties)
         {
-          //  paragraphProperties.DumpConsole("parag props");
+            paragraphProperties.DumpConsole("parag props");
         }
         public void Leave(Paragraph paragraph)
         {
