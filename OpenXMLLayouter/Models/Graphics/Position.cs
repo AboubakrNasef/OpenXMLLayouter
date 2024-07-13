@@ -1,19 +1,20 @@
-﻿using System.Diagnostics;
+﻿using OpenXMLLayouter.Models.Graphics.Units;
+using System.Diagnostics;
 
-namespace OpenXMLLayouter.Models
+namespace OpenXMLLayouter.Models.Graphics
 {
     [DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
     public struct Position
     {
 
-        public double X;
-        public double Y;
+        public Twip X;
+        public Twip Y;
         public Position()
         {
 
         }
 
-        public Position(double x, double y)
+        public Position(Twip x, Twip y)
         {
             X = x;
             Y = y;

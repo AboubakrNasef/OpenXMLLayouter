@@ -3,7 +3,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
 using OpenXMLLayouter.Models;
 using OpenXMLLayouter.Utils;
-using Position = OpenXMLLayouter.Models.Position;
+using Position = OpenXMLLayouter.Models.Graphics.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors
@@ -22,7 +22,7 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         {
             var topValue = OpenXML_Utils.GetPageMarginTopAsInch(pageMargin);
             var leftValue = OpenXML_Utils.GetPageMarginLeftAsInch(pageMargin);
-            foreach (var item in FlowDoc.Children)
+            foreach (var item in FlowDoc.Childrens)
             {
                 item.AdjustPosition(topValue, leftValue);   
            

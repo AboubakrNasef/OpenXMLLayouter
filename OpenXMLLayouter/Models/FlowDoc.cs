@@ -13,7 +13,7 @@ namespace OpenXMLLayouter.Models
         {
             _children = new();
         }
-        public IReadOnlyList<FlowElement> Children
+        public IReadOnlyList<FlowElement> Childrens
         {
             get { return _children; }
 

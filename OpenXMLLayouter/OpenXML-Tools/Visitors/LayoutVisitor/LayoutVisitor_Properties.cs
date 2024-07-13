@@ -3,7 +3,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Dumpify;
 using OpenXMLLayouter.Models;
 using OpenXMLLayouter.Models.Elements;
-using Position = OpenXMLLayouter.Models.Position;
+using Position = OpenXMLLayouter.Models.Graphics.Position;
 
 
 namespace OpenXMLLayouter.OpenXML_Tools.Visitors
