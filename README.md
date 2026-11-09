@@ -1,5 +1,9 @@
 # OpenXMLLayouter
 
+For the specification catalogs and a step-by-step implementation order, start
+with the [Word OpenXML reference](docs/openxml/README.md) and its
+[implementation roadmap](docs/openxml/IMPLEMENTATION-ROADMAP.md).
+
 Builds a composite representation of a Word document, then measures and positions
 its paragraphs and text. `LayoutVisitor` collects the model during traversal;
 `FlowLayout.Arrange` runs when the visitor leaves the body.
