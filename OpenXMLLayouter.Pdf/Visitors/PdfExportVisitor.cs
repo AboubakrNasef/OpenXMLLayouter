@@ -66,7 +66,7 @@ public sealed class PdfExportVisitor : IVisitor, IDisposable
             throw new InvalidOperationException("Visit fragments through their owning FlowDoc.");
         if (!double.IsFinite(fragment.TopLeftPosition.X) || !double.IsFinite(fragment.Baseline))
             throw new InvalidDataException("Text positions must be finite.");
-        if (fragment.Value.Length == 0) return;
+        if (fragment.Value.Length == 0 || fragment.Value == "\t") return;
         _graphics.DrawString(fragment.Value, _font, XBrushes.Black,
             new XPoint(fragment.TopLeftPosition.X, fragment.Baseline), XStringFormats.BaseLineLeft);
     }

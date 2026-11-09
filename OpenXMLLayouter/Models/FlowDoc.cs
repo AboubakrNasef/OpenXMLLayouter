@@ -9,6 +9,7 @@ namespace OpenXMLLayouter.Models
         public double MarginLeft { get; internal set; } = 72;
         public double MarginRight { get; internal set; } = 72;
         public double MarginTop { get; internal set; } = 72;
+        public double DefaultTabStop { get; internal set; } = 36;
 
         public override void Accept(Visitors.IVisitor visitor)
         {

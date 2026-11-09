@@ -14,6 +14,8 @@ namespace OpenXMLLayouter.Models.Elements
         public double SpaceBefore { get; internal set; }
         public double SpaceAfter { get; internal set; }
         public double LineSpacing { get; internal set; } = 1;
+        internal SortedSet<double> CustomTabStops { get; } = new();
+        public IReadOnlyCollection<double> TabStops => CustomTabStops;
 
         public override void Accept(Visitors.IVisitor visitor)
         {

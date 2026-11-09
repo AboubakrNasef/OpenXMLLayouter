@@ -36,15 +36,24 @@ fragments; use the fragments to draw it. Mixed font sizes share a line baseline.
 
 Supported: direct run font family/size/bold/italic, document defaults, paragraph
 left/right/first-line/hanging indents, before/after spacing, automatic line-spacing
-multiples of at least one, empty paragraphs, explicit text line breaks, and basic
-word wrapping. Long words split at Unicode text-element boundaries. Text is
+multiples of at least one, empty paragraphs, explicit text line breaks, tabs, and
+basic word wrapping. Tabs advance to custom left-aligned stops or, after the last
+custom stop, to the next automatic stop on the left-margin grid. The automatic
+interval is read from document settings and defaults to 36 points (half an inch).
+Tab stops use points in the model; OpenXML twips are converted during parsing.
+Consecutive tabs advance individually; a stop at or beyond the right edge consumes
+the rest of the line and moves following text to the next line. Tab fragments
+retain `Value = "\t"` and the measured gap width; PDF export skips drawing their
+glyphs. Custom stops can be cleared, including stops inherited from document
+defaults. Long words split at Unicode text-element boundaries. Text is
 measured with SkiaSharp, using installed fonts; unavailable fonts fall back.
 
 This is an approximate layout, not a Word-compatible typesetting engine. Named
 styles, theme fonts, numbering, alignment, bidirectional/complex-script shaping,
 headers/footers, and Word's paragraph-spacing rules are not resolved. Wrapping
 measures runs independently, so words split across runs can wrap differently from
-Word. Tables, multiple sections/columns, tab stops, drawings, and page/column
+Word. Center/right/decimal tabs and tab leaders are not supported. Tables,
+multiple sections/columns, drawings, and page/column
 breaks throw `NotSupportedException` rather than supplying misleading positions.
 
 The library references SkiaSharp and its matching Linux native-assets package.

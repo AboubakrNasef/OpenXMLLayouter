@@ -11,6 +11,7 @@ public partial class LayoutVisitor : IOpenXmlVisitor
     private RunPropertiesBaseStyle? defaultRunProperties;
     private ParagraphPropertiesBaseStyle? defaultParagraphProperties;
     private RunProperties? currentRunProperties;
+    private double defaultTabStop = 36;
 
     private void AddText(string value)
     {

@@ -16,14 +16,21 @@ public partial class LayoutVisitor
             AddText("\n");
         }
         else if (element is CarriageReturn) AddText("\n");
+        else if (element is TabChar) AddText("\t");
+        else if (element is DefaultTabStop tabStop)
+        {
+            defaultTabStop = (tabStop.Val?.Value ?? 720) / 20.0;
+            if (defaultTabStop <= 0)
+                throw new InvalidDataException("The default tab interval must be positive.");
+        }
         else if (element is PageBreakBefore pageBreak && IsEnabled(pageBreak))
             throw new NotSupportedException("Page breaks are not supported.");
-        else if (element is TabChar or Drawing or Picture or AltChunk or SymbolChar)
+        else if (element is Drawing or Picture or AltChunk or SymbolChar)
             throw new NotSupportedException($"Layout for {element.LocalName} is not supported.");
     }
     public void Visit(Body body)
     {
-        FlowDoc = new FlowDoc();
+        FlowDoc = new FlowDoc { DefaultTabStop = defaultTabStop };
         currentParagraphElement = null;
         currentRunProperties = null;
         if (body.Descendants<SectionProperties>().Count() > 1)

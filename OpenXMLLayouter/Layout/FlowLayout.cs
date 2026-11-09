@@ -15,6 +15,8 @@ public static class FlowLayout
         var contentWidth = document.PageWidth - document.MarginLeft - document.MarginRight;
         if (!double.IsFinite(contentWidth) || contentWidth <= 0)
             throw new InvalidDataException("Page margins leave no room for text.");
+        if (!double.IsFinite(document.DefaultTabStop) || document.DefaultTabStop <= 0)
+            throw new InvalidDataException("The default tab interval must be finite and positive.");
         var y = document.MarginTop;
         foreach (var paragraph in document.Children.Cast<ParagraphElement>())
         {
@@ -59,9 +61,9 @@ public static class FlowLayout
                 using var paint = new SKPaint { Typeface = typeface, TextSize = (float)text.FontSize, IsAntialias = true };
                 var metrics = paint.FontMetrics;
 
-                void AddFragment(string value)
+                void AddFragment(string value, double? advance = null)
                 {
-                    var width = paint.MeasureText(value);
+                    var width = advance ?? paint.MeasureText(value);
                     var fragment = new TextFragment
                     {
                         Value = value,
@@ -78,7 +80,7 @@ public static class FlowLayout
 
                 if (text.Value.Length == 0) AddFragment(string.Empty);
                 // shortcut: wrapping measures each run independently; add shaping across runs for Word fidelity.
-                foreach (Match match in Regex.Matches(text.Value, @"\r\n|\r|\n|[^\S\r\n]+|[^\s]+"))
+                foreach (Match match in Regex.Matches(text.Value, @"\r\n|\r|\n|\t|[^\S\r\n\t]+|[^\s]+"))
                 {
                     var token = match.Value;
                     if (token is "\n" or "\r" or "\r\n")
@@ -88,8 +90,24 @@ public static class FlowLayout
                         AddFragment(string.Empty);
                         continue;
                     }
-                    if (token.Contains('\t'))
-                        throw new NotSupportedException("Tab stops are not supported.");
+                    if (token == "\t")
+                    {
+                        var nextStop = document.MarginLeft
+                            + (Math.Floor((x - document.MarginLeft) / document.DefaultTabStop) + 1) * document.DefaultTabStop;
+                        foreach (var stop in paragraph.TabStops)
+                        {
+                            if (document.MarginLeft + stop <= x) continue;
+                            nextStop = document.MarginLeft + stop;
+                            break;
+                        }
+                        AddFragment("\t", Math.Max(0, Math.Min(nextStop, right) - x));
+                        if (nextStop >= right)
+                        {
+                            FinishLine();
+                            AddFragment(string.Empty);
+                        }
+                        continue;
+                    }
                     var width = paint.MeasureText(token);
                     if (x > lineLeft && x + width > right) FinishLine();
                     if (x + width <= right)
