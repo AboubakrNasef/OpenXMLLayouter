@@ -62,11 +62,16 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
         }
         public static void Accept(this WordprocessingDocument  document, IOpenXmlVisitor visitor)
         {
-            DocDefaults defaults = document.MainDocumentPart.StyleDefinitionsPart.Styles.Descendants<DocDefaults>().FirstOrDefault();
-           
-          
-           var body= document.MainDocumentPart.Document.Body;
-            defaults.Accept(visitor);
+            ArgumentNullException.ThrowIfNull(document);
+            ArgumentNullException.ThrowIfNull(visitor);
+            var main = document.MainDocumentPart
+                ?? throw new InvalidDataException("The document has no main document part.");
+            var body = main.Document?.Body
+                ?? throw new InvalidDataException("The document has no body.");
+            var defaults = main.StyleDefinitionsPart?.Styles?.GetFirstChild<DocDefaults>();
+            // Visit empty defaults too, so a reused visitor cannot retain another document's formatting.
+            (defaults?.GetFirstChild<RunPropertiesDefault>() ?? new RunPropertiesDefault()).Accept(visitor);
+            (defaults?.GetFirstChild<ParagraphPropertiesDefault>() ?? new ParagraphPropertiesDefault()).Accept(visitor);
             body.Accept(visitor);
         }
 

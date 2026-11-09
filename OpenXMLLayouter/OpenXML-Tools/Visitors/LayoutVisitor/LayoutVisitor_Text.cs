@@ -1,24 +1,9 @@
-﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
-using OpenXMLLayouter.Models.Elements;
-using Position = OpenXMLLayouter.Models.Position;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
-    {
-        public void Visit(Text text)
-        {
-            var currentTextElement = new TextElement() { TopLeftPosition = currentPosition, Value = text.Text };
-            currentParagraphElement.Add(currentTextElement);
-
-
-        }
-        public void Leave(Text text)
-        {
-            // currentPosition = new Position();
-        }
-    }
+    public void Visit(Text text) => AddText(text.Text);
+    public void Leave(Text text) { }
 }

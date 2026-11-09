@@ -1,36 +1,34 @@
-﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
-using OpenXMLLayouter.Utils;
-using Position = OpenXMLLayouter.Models.Position;
+using System.Globalization;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
+    private static double Twips(string value) => double.Parse(value, CultureInfo.InvariantCulture) / 20;
+
+    public void Visit(Indentation indentation)
     {
-
-        public void Visit(Indentation indentation)
+        if (currentParagraphElement is not { } paragraph) return;
+        if (indentation.Left?.Value is { } left) paragraph.LeftIndent = Twips(left);
+        if (indentation.Right?.Value is { } right) paragraph.RightIndent = Twips(right);
+        if (indentation.FirstLine?.Value is { } first) paragraph.FirstLineIndent = Twips(first);
+        if (indentation.Hanging?.Value is { } hanging) paragraph.FirstLineIndent = -Twips(hanging);
+    }
+    public void Visit(SpacingBetweenLines spacing)
+    {
+        if (currentParagraphElement is not { } paragraph) return;
+        if (spacing.Before?.Value is { } before) paragraph.SpaceBefore = Twips(before);
+        if (spacing.After?.Value is { } after) paragraph.SpaceAfter = Twips(after);
+        if (spacing.Line?.Value is { } line)
         {
-            indentation.DumpConsole("indentation");
-            var leftIndent =  OpenXML_Utils.StringValueToDouble(indentation.Left);
-            leftIndent += OpenXML_Utils.StringValueToDouble(indentation.FirstLine); 
-            
-            currentPosition = new Position(currentPosition.X + leftIndent, currentPosition.Y);
-        }
-        public void Visit(SpacingBetweenLines spacingBetweenLines)
-        {
-            spacingBetweenLines.DumpConsole("spacing betweenlines");
-        }
-
-        public void Leave(Indentation indentation)
-        {
-   
-    
-        }
-        public void Leave(SpacingBetweenLines spacingBetweenLines)
-        {
-            spacingBetweenLines.DumpConsole("spacing betweenlines");
+            if (spacing.LineRule is not null && spacing.LineRule.Value != LineSpacingRuleValues.Auto)
+                throw new NotSupportedException("Only automatic line spacing is supported.");
+            paragraph.LineSpacing = double.Parse(line, CultureInfo.InvariantCulture) / 240;
+            if (paragraph.LineSpacing < 1 || !double.IsFinite(paragraph.LineSpacing))
+                throw new NotSupportedException("Line spacing must be at least single spaced.");
         }
     }
+    public void Leave(Indentation indentation) { }
+    public void Leave(SpacingBetweenLines spacing) { }
 }

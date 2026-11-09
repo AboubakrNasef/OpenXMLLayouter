@@ -10,7 +10,7 @@ namespace OpenXMLLayouter.OpenXML_Tools.Visitors
     {
         public void Visit(Table table)
         {
-           // table.DumpConsole("table");
+            throw new NotSupportedException("Table layout is not supported yet.");
         }
         public void Visit(TableProperties tableProperties)
         {

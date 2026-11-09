@@ -1,30 +1,34 @@
-﻿using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
-using Position = OpenXMLLayouter.Models.Position;
+using OpenXMLLayouter.Layout;
+using OpenXMLLayouter.Models;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
+    public void Visit(OpenXmlElement element)
     {
-        public void Visit(OpenXmlElement openXmlElement)
+        if (element is Break lineBreak)
         {
-        //   openXmlElement.DumpConsole($"This is {openXmlElement.GetType().Name}");
+            if (lineBreak.Type is not null && lineBreak.Type.Value != BreakValues.TextWrapping)
+                throw new NotSupportedException("Page and column breaks are not supported.");
+            AddText("\n");
         }
-        public void Visit(Body body)
-        {
-           
-          //  body.DumpConsole("This is Body");
-        }
-        public void Leave(OpenXmlElement openXmlElement)
-        {
-            //   openXmlElement.DumpConsole($"This is {openXmlElement.GetType().Name}");
-        }
-        public void Leave(Body body)
-        {
-
-            //  body.DumpConsole("This is Body");
-        }
+        else if (element is CarriageReturn) AddText("\n");
+        else if (element is PageBreakBefore pageBreak && IsEnabled(pageBreak))
+            throw new NotSupportedException("Page breaks are not supported.");
+        else if (element is TabChar or Drawing or Picture or AltChunk or SymbolChar)
+            throw new NotSupportedException($"Layout for {element.LocalName} is not supported.");
     }
+    public void Visit(Body body)
+    {
+        FlowDoc = new FlowDoc();
+        currentParagraphElement = null;
+        currentRunProperties = null;
+        if (body.Descendants<SectionProperties>().Count() > 1)
+            throw new NotSupportedException("Only single-section documents are supported.");
+    }
+    public void Leave(OpenXmlElement element) { }
+    public void Leave(Body body) => FlowLayout.Arrange(FlowDoc);
 }

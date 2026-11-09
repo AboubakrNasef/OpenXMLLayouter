@@ -1,25 +1,38 @@
-﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
 using OpenXMLLayouter.Models;
 using OpenXMLLayouter.Models.Elements;
-using Position = OpenXMLLayouter.Models.Position;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor : IOpenXmlVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
+    public FlowDoc FlowDoc { get; private set; } = new();
+    private ParagraphElement? currentParagraphElement;
+    private RunPropertiesBaseStyle? defaultRunProperties;
+    private ParagraphPropertiesBaseStyle? defaultParagraphProperties;
+    private RunProperties? currentRunProperties;
+
+    private void AddText(string value)
     {
-
-        public FlowDoc FlowDoc { get; set; }
-        public Position  currentPosition { get; set; }
-        public ParagraphElement  currentParagraphElement { get; set; }
-
-        public LayoutVisitor()
+        if (currentParagraphElement is null)
+            throw new InvalidDataException("Text must belong to a paragraph.");
+        var defaults = defaultRunProperties;
+        var properties = currentRunProperties;
+        var size = properties?.GetFirstChild<FontSize>()?.Val?.Value
+            ?? defaults?.GetFirstChild<FontSize>()?.Val?.Value;
+        var fontSize = size is null ? 11 : double.Parse(size, System.Globalization.CultureInfo.InvariantCulture) / 2;
+        if (!double.IsFinite(fontSize) || fontSize <= 0 || fontSize > 1638)
+            throw new InvalidDataException("Font size must be between 0 and 1638 points.");
+        currentParagraphElement.Add(new TextElement
         {
-            FlowDoc = new();
-            currentPosition = new ();
-           
-        }
+            Value = value,
+            FontSize = fontSize,
+            FontFamily = properties?.GetFirstChild<RunFonts>()?.Ascii?.Value
+                ?? defaults?.GetFirstChild<RunFonts>()?.Ascii?.Value ?? "Calibri",
+            Bold = IsEnabled(properties?.GetFirstChild<Bold>() ?? defaults?.GetFirstChild<Bold>()),
+            Italic = IsEnabled(properties?.GetFirstChild<Italic>() ?? defaults?.GetFirstChild<Italic>())
+        });
     }
+
+    private static bool IsEnabled(OnOffType? value) => value is not null && (value.Val?.Value ?? true);
 }

@@ -5,6 +5,17 @@ namespace OpenXMLLayouter.Models
 {
     public class FlowDoc : FlowElement
     {
+        public double PageWidth { get; internal set; } = 612;
+        public double MarginLeft { get; internal set; } = 72;
+        public double MarginRight { get; internal set; } = 72;
+        public double MarginTop { get; internal set; } = 72;
+
+        public override void Accept(Visitors.IVisitor visitor)
+        {
+            ArgumentNullException.ThrowIfNull(visitor);
+            visitor.Visit(this);
+            foreach (var child in Children) child.Accept(visitor);
+        }
 
         private List<FlowElement> _children;
 

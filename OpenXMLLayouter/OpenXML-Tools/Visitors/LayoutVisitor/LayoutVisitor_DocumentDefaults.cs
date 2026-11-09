@@ -1,31 +1,11 @@
-﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
-using Position = OpenXMLLayouter.Models.Position;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
-    {
-        public void Visit(RunPropertiesDefault runPropertiesDefault)
-        {
-           
-        }
-
-        public void Visit(ParagraphPropertiesDefault paragraphPropertiesDefault)
-        {
-           
-        }
-
-        public void Leave(RunPropertiesDefault runPropertiesDefault)
-        {
-           
-        }
-
-        public void Leave(ParagraphPropertiesDefault paragraphPropertiesDefault)
-        {
-  
-        }
-    }
+    public void Visit(RunPropertiesDefault properties) => defaultRunProperties = properties.RunPropertiesBaseStyle;
+    public void Visit(ParagraphPropertiesDefault properties) => defaultParagraphProperties = properties.ParagraphPropertiesBaseStyle;
+    public void Leave(RunPropertiesDefault properties) { }
+    public void Leave(ParagraphPropertiesDefault properties) { }
 }

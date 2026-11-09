@@ -1,62 +1,29 @@
-﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Dumpify;
-using OpenXMLLayouter.Models;
-using OpenXMLLayouter.Utils;
-using Position = OpenXMLLayouter.Models.Position;
 
+namespace OpenXMLLayouter.OpenXML_Tools.Visitors;
 
-namespace OpenXMLLayouter.OpenXML_Tools.Visitors
+public partial class LayoutVisitor
 {
-    public partial class LayoutVisitor : IOpenXmlVisitor
+    public void Visit(SectionProperties properties) { }
+    public void Visit(PageSize size)
     {
-        public void Visit(SectionProperties sectionProperties)
-        {
-            sectionProperties.DumpConsole("sectionprops visit");
-        }
-        public void Visit(PageSize pageSize)
-        {
-        
-        }
-        public void Visit(PageMargin pageMargin)
-        {
-            var topValue = OpenXML_Utils.GetPageMarginTopAsInch(pageMargin);
-            var leftValue = OpenXML_Utils.GetPageMarginLeftAsInch(pageMargin);
-            foreach (var item in FlowDoc.Children)
-            {
-                item.AdjustPosition(topValue, leftValue);   
-           
-            }
-        }
-        public void Visit(Columns columns)
-        {
-           // columns.DumpConsole("columns");
-        }
-        public void Visit(DocGrid docGrid)
-        {
-          //  docGrid.DumpConsole("docGrid");
-        }
-
-
-        public void Leave(SectionProperties sectionProperties)
-        {
-            
-        }
-        public void Leave(PageSize pageSize)
-        {
-             // pageSize.DumpConsole("pageSize leave");
-        }
-        public void Leave(PageMargin pageMargin)
-        {
-            //  pageMargin.DumpConsole("pageMargin");
-        }
-        public void Leave(Columns columns)
-        {
-            // columns.DumpConsole("columns");
-        }
-        public void Leave(DocGrid docGrid)
-        {
-            //  docGrid.DumpConsole("docGrid");
-        }
+        if (size.Width?.Value is { } width) FlowDoc.PageWidth = width / 20.0;
     }
+    public void Visit(PageMargin margin)
+    {
+        if (margin.Left?.Value is { } left) FlowDoc.MarginLeft = left / 20.0;
+        if (margin.Right?.Value is { } right) FlowDoc.MarginRight = right / 20.0;
+        if (margin.Top?.Value is { } top) FlowDoc.MarginTop = top / 20.0;
+    }
+    public void Visit(Columns columns)
+    {
+        if (columns.ColumnCount?.Value > 1 || columns.ChildElements.Count > 1)
+            throw new NotSupportedException("Multiple columns are not supported.");
+    }
+    public void Visit(DocGrid grid) { }
+    public void Leave(SectionProperties properties) { }
+    public void Leave(PageSize size) { }
+    public void Leave(PageMargin margin) { }
+    public void Leave(Columns columns) { }
+    public void Leave(DocGrid grid) { }
 }

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="OpenXMLLayouter/OpenXMLLayouter.csproj" />
+  <Project Path="OpenXMLLayouter.Pdf/OpenXMLLayouter.Pdf.csproj" />
+  <Project Path="Tester/Tester.csproj" />
+</Solution>

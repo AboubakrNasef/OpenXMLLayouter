@@ -8,6 +8,19 @@ namespace OpenXMLLayouter.Models.Elements
 {
     public class ParagraphElement : FlowElement
     {
+        public double LeftIndent { get; internal set; }
+        public double RightIndent { get; internal set; }
+        public double FirstLineIndent { get; internal set; }
+        public double SpaceBefore { get; internal set; }
+        public double SpaceAfter { get; internal set; }
+        public double LineSpacing { get; internal set; } = 1;
+
+        public override void Accept(Visitors.IVisitor visitor)
+        {
+            ArgumentNullException.ThrowIfNull(visitor);
+            visitor.Visit(this);
+            foreach (var child in Children) child.Accept(visitor);
+        }
         private List<TextElement> _children;
 
 
