@@ -2,6 +2,10 @@
 
 [Reference home](README.md) · [Current support](CURRENT-SUPPORT.md)
 
+For deliverables, dependencies, file changes, and acceptance checks, use the
+[delivery plan](../superpowers/plans/2026-11-09-word-layout-delivery-plan.md) and
+[detailed Phase 1 plan](../superpowers/plans/2026-11-09-word-layout-phase-1-formatting.md).
+
 This order is a proposal for this renderer, not the order required by ECMA-376.
 Complete each stage with a small DOCX fixture before building on it. The catalogs
 cover the supplied 2006 specification; supporting that specification is a much

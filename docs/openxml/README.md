@@ -2,6 +2,9 @@
 
 Start with [the implementation roadmap](IMPLEMENTATION-ROADMAP.md). Use the catalogs below when implementing an individual element or property.
 
+Concrete delivery plans: [overall implementation plan](../superpowers/plans/2026-11-09-word-layout-delivery-plan.md)
+and [Phase 1 task plan: formatting resolution](../superpowers/plans/2026-11-09-word-layout-phase-1-formatting.md).
+
 ## Source and coverage
 
 - Source: [OpenXmlSpec.pdf](../../OpenXmlSpec.pdf), **ECMA-376 first edition, December 2006**, a 6,045-page compilation of Parts 1–5.
